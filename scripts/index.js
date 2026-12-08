@@ -1,14 +1,20 @@
 const title = document.querySelector("title"),
-	favicon = document.querySelector("[rel='shortcut icon']"),
-	htmlCode = document.querySelector("code"),
-	titleText = document.getElementById("title-text"),
-
 	textbox = document.getElementById("textbox"),
+
+	// Copy HTML code variables
 	copyButton = document.getElementById("copy-button"),
 	copyNotify = document.getElementById("copy-notify"),
-	setFavicon = document.getElementById("set-favicon"),
+	clipboard = navigator.clipboard,
 
-	clipboard = navigator.clipboard;
+	// Set favicon variables
+	favicon = document.querySelector("[rel='shortcut icon']"),
+	setFaviconButton = document.getElementById("set-favicon-button"),
+	faviconNameLabel = document.getElementById("favicon-name-label"),
+	triggerSetFavicon = document.getElementById("trigger-set-favicon"),
+
+	// Code block variables
+	htmlCode = document.querySelector("code"),
+	titleText = document.getElementById("title-text");
 
 function setHTMLCode(pageTitle) {
 	title.textContent = pageTitle;
@@ -41,7 +47,14 @@ textbox.addEventListener("keyup", event => {
 });
 
 copyButton.addEventListener("click", copyHTMLCode);
-setFavicon.addEventListener("change", () => {
+setFaviconButton.addEventListener("click", () => {
+	triggerSetFavicon.click();
+});
+
+triggerSetFavicon.addEventListener("change", () => {
+	const faviconFile = triggerSetFavicon.files[0];
+
 	URL.revokeObjectURL(favicon.href);
-	favicon.href = URL.createObjectURL(setFavicon.files[0]);
+	favicon.href = URL.createObjectURL(faviconFile);
+	faviconNameLabel.textContent = `Favicon: ${faviconFile.name}`;
 });
