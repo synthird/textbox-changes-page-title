@@ -6,7 +6,7 @@ const title = document.querySelector("title"),
 	textbox = document.getElementById("textbox"),
 	copyButton = document.getElementById("copy-button"),
 	copyNotify = document.getElementById("copy-notify"),
-	setFavicon = document.getElementById("set-favicon"),
+	triggerChooseFavicon = document.getElementById("trigger-choose-favicon"),
 	changeFavicon = document.getElementById("change-favicon"),
 	faviconNameLabel = document.getElementById("favicon-name-label"),
 
@@ -44,11 +44,11 @@ textbox.addEventListener("keyup", event => {
 
 copyButton.addEventListener("click", copyHTMLCode);
 changeFavicon.addEventListener("click", () => {
-	setFavicon.click();
+	triggerChooseFavicon.click();
 });
 
-setFavicon.addEventListener("change", () => {
-	const faviconFile = setFavicon.files[0];
+triggerChooseFavicon.addEventListener("change", () => {
+	const faviconFile = triggerChooseFavicon.files[0];
 
 	URL.revokeObjectURL(favicon.href);
 	favicon.href = URL.createObjectURL(faviconFile);
