@@ -53,6 +53,10 @@ input[type="file"] {
 	display: none;
 }
 
+[id="favicon-name-label"] {
+	font-size: x-large;
+}
+
 [id="copy-notify"] {
 	visibility: hidden;
 }
