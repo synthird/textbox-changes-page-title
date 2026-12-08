@@ -10,7 +10,7 @@ const title = document.querySelector("title"),
 	favicon = document.querySelector("[rel='shortcut icon']"),
 	setFaviconButton = document.getElementById("set-favicon-button"),
 	faviconNameLabel = document.getElementById("favicon-name-label"),
-	triggerChooseFavicon = document.getElementById("trigger-choose-favicon"),
+	triggerSetFavicon = document.getElementById("trigger-set-favicon"),
 
 	// Code block variables
 	htmlCode = document.querySelector("code"),
@@ -48,11 +48,11 @@ textbox.addEventListener("keyup", event => {
 
 copyButton.addEventListener("click", copyHTMLCode);
 setFaviconButton.addEventListener("click", () => {
-	triggerChooseFavicon.click();
+	triggerSetFavicon.click();
 });
 
-triggerChooseFavicon.addEventListener("change", () => {
-	const faviconFile = triggerChooseFavicon.files[0];
+triggerSetFavicon.addEventListener("change", () => {
+	const faviconFile = triggerSetFavicon.files[0];
 
 	URL.revokeObjectURL(favicon.href);
 	favicon.href = URL.createObjectURL(faviconFile);
