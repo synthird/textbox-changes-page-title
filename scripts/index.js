@@ -1,16 +1,20 @@
 const title = document.querySelector("title"),
-	favicon = document.querySelector("[rel='shortcut icon']"),
-	htmlCode = document.querySelector("code"),
-	titleText = document.getElementById("title-text"),
-
 	textbox = document.getElementById("textbox"),
+
+	// Copy HTML code variables
 	copyButton = document.getElementById("copy-button"),
 	copyNotify = document.getElementById("copy-notify"),
-	triggerChooseFavicon = document.getElementById("trigger-choose-favicon"),
+	clipboard = navigator.clipboard,
+
+	// Set favicon variables
+	favicon = document.querySelector("[rel='shortcut icon']"),
 	setFavicon = document.getElementById("set-favicon"),
 	faviconNameLabel = document.getElementById("favicon-name-label"),
+	triggerChooseFavicon = document.getElementById("trigger-choose-favicon"),
 
-	clipboard = navigator.clipboard;
+	// Code block variables
+	htmlCode = document.querySelector("code"),
+	titleText = document.getElementById("title-text");
 
 function setHTMLCode(pageTitle) {
 	title.textContent = pageTitle;
