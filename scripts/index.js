@@ -7,6 +7,8 @@ const title = document.querySelector("title"),
 	copyButton = document.getElementById("copy-button"),
 	copyNotify = document.getElementById("copy-notify"),
 	setFavicon = document.getElementById("set-favicon"),
+	changeFavicon = document.getElementById("change-favicon"),
+	faviconNameLabel = document.getElementById("favicon-name-label"),
 
 	clipboard = navigator.clipboard;
 
@@ -41,7 +43,14 @@ textbox.addEventListener("keyup", event => {
 });
 
 copyButton.addEventListener("click", copyHTMLCode);
+changeFavicon.addEventListener("click", () => {
+	setFavicon.click();
+});
+
 setFavicon.addEventListener("change", () => {
+	const faviconFile = setFavicon.files[0];
+
 	URL.revokeObjectURL(favicon.href);
-	favicon.href = URL.createObjectURL(setFavicon.files[0]);
+	favicon.href = URL.createObjectURL(faviconFile);
+	faviconNameLabel.textContent = `Favicon: ${faviconFile.name}`;
 });
